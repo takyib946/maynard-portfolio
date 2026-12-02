@@ -2,762 +2,751 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffffff">
-
-  <title>MAYNARD | Web Developer</title>
-  <meta name="description" content="MAYNARD is a web developer creating modern websites, digital products and technology solutions.">
-
-  <style>
-    :root {
-      --blue: #1769e8;
-      --dark: #101828;
-      --muted: #667085;
-      --light: #f5f8ff;
-      --white: #ffffff;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--dark);
-      background: var(--white);
-      line-height: 1.7;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .container {
-      width: min(1100px, 90%);
-      margin: auto;
-    }
-
-    /* NAVIGATION */
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255,255,255,0.95);
-      backdrop-filter: blur(15px);
-      border-bottom: 1px solid #edf0f5;
-    }
-
-    nav {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .logo {
-      font-size: 26px;
-      font-weight: 900;
-      letter-spacing: -1px;
-    }
-
-    .logo span {
-      color: var(--blue);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-size: 14px;
-      font-weight: 600;
-      transition: 0.3s;
-    }
-
-    .nav-links a:hover {
-      color: var(--blue);
-    }
-
-    .nav-button {
-      background: var(--blue);
-      color: white;
-      padding: 11px 20px;
-      border-radius: 7px;
-    }
-
-    .menu-toggle {
-      display: none;
-      border: 0;
-      background: none;
-      font-size: 27px;
-      cursor: pointer;
-      color: var(--dark);
-    }
-
-    /* HERO */
-
-    .hero {
-      background:
-        radial-gradient(circle at 85% 20%, #dceaff 0, transparent 35%),
-        linear-gradient(120deg, #ffffff, #f5f8ff);
-      padding: 115px 0 120px;
-    }
-
-    .hero-content {
-      max-width: 760px;
-    }
-
-    .tag {
-      display: inline-block;
-      padding: 7px 15px;
-      background: #e8f1ff;
-      color: var(--blue);
-      border-radius: 30px;
-      font-size: 13px;
-      font-weight: bold;
-      margin-bottom: 25px;
-    }
-
-    .hero h1 {
-      font-size: clamp(45px, 8vw, 76px);
-      line-height: 1.08;
-      letter-spacing: -3px;
-      margin-bottom: 22px;
-    }
-
-    .hero h1 span {
-      color: var(--blue);
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 18px;
-      max-width: 620px;
-      margin-bottom: 32px;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 14px 25px;
-      border-radius: 8px;
-      font-weight: bold;
-      transition: 0.3s;
-    }
-
-    .btn-primary {
-      background: var(--blue);
-      color: white;
-    }
-
-    .btn-primary:hover {
-      background: #0953c9;
-      transform: translateY(-3px);
-    }
-
-    .btn-outline {
-      border: 1px solid #cbd5e1;
-      background: white;
-    }
-
-    .btn-outline:hover {
-      border-color: var(--blue);
-      color: var(--blue);
-    }
-
-    /* GENERAL SECTIONS */
-
-    section {
-      padding: 90px 0;
-      scroll-margin-top: 75px;
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 48px;
-    }
-
-    .section-heading small {
-      color: var(--blue);
-      font-weight: bold;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-    }
-
-    .section-heading h2 {
-      font-size: 36px;
-      margin-top: 8px;
-      letter-spacing: -1px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      margin-top: 10px;
-    }
-
-    /* ABOUT */
-
-    .about {
-      background: var(--white);
-    }
-
-    .about-content {
-      max-width: 780px;
-      margin: auto;
-      text-align: center;
-    }
-
-    .about-content p {
-      color: var(--muted);
-      font-size: 17px;
-      margin-bottom: 18px;
-    }
-
-    /* SKILLS */
-
-    .skills {
-      background: var(--light);
-    }
-
-    .skill-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .skill-card {
-      background: white;
-      padding: 28px;
-      border-radius: 12px;
-      border: 1px solid #e9eef7;
-      transition: 0.3s;
-    }
-
-    .skill-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--blue);
-    }
-
-    .skill-icon {
-      font-size: 30px;
-      margin-bottom: 12px;
-    }
-
-    .skill-card h3 {
-      margin-bottom: 8px;
-    }
-
-    .skill-card p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    /* PROJECTS */
-
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 25px;
-    }
-
-    .project-card {
-      border: 1px solid #e5eaf2;
-      border-radius: 14px;
-      overflow: hidden;
-      background: white;
-      transition: 0.3s;
-    }
-
-    .project-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 15px 35px rgba(16,24,40,0.08);
-    }
-
-    .project-visual {
-      height: 190px;
-      display: grid;
-      place-items: center;
-      color: white;
-      font-size: 30px;
-      font-weight: 900;
-      letter-spacing: 1px;
-    }
-
-    .visual-one {
-      background: linear-gradient(135deg, #17152d, #6541c9);
-    }
-
-    .visual-two {
-      background: linear-gradient(135deg, #071426, #0878df);
-    }
-
-    .visual-three {
-      background: linear-gradient(135deg, #101828, #344b70);
-    }
-
-    .project-info {
-      padding: 25px;
-    }
-
-    .project-info h3 {
-      font-size: 21px;
-      margin-bottom: 9px;
-    }
-
-    .project-info p {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 18px;
-    }
-
-    .project-link {
-      color: var(--blue);
-      font-weight: bold;
-      font-size: 14px;
-    }
-
-    /* SERVICES */
-
-    .services {
-      background: var(--light);
-    }
-
-    .service-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .service-card {
-      background: white;
-      padding: 30px;
-      border-radius: 12px;
-      border: 1px solid #e9eef7;
-    }
-
-    .service-card h3 {
-      margin-bottom: 12px;
-    }
-
-    .service-card p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    /* CONTACT */
-
-    .contact {
-      background: #101d35;
-      color: white;
-      text-align: center;
-    }
-
-    .contact .section-heading p {
-      color: #bdc8d9;
-    }
-
-    .contact-details {
-      margin: 30px auto;
-      color: #d7e1f0;
-    }
-
-    .contact-details p {
-      margin: 10px;
-    }
-
-    .contact .btn-outline {
-      background: transparent;
-      color: white;
-      border-color: #71819a;
-    }
-
-    /* FOOTER */
-
-    footer {
-      background: #0b1425;
-      color: #aab6c8;
-      padding: 25px 0;
-      text-align: center;
-      font-size: 13px;
-    }
-
-    footer strong {
-      color: white;
-    }
-
-    /* MOBILE */
-
-    @media (max-width: 768px) {
-      .menu-toggle {
-        display: block;
-      }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 76px;
-        left: 0;
-        width: 100%;
-        padding: 25px 5%;
-        background: white;
-        border-bottom: 1px solid #e5eaf2;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 20px;
-      }
-
-      .nav-links.active {
-        display: flex;
-      }
-
-      .nav-button {
-        display: inline-block;
-      }
-
-      .hero {
-        padding: 85px 0;
-      }
-
-      .hero h1 {
-        letter-spacing: -2px;
-      }
-
-      .skill-grid,
-      .project-grid,
-      .service-grid {
-        grid-template-columns: 1fr;
-      }
-
-      section {
-        padding: 70px 0;
-      }
-
-      .section-heading h2 {
-        font-size: 30px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1428">
+
+<title>MAYNARD | Web Developer</title>
+
+<meta name="description" content="The professional portfolio of MAYNARD, Web Developer.">
+
+<style>
+:root {
+  --blue: #2563eb;
+  --dark: #0b1428;
+  --light: #f5f8ff;
+  --text: #253247;
+  --muted: #718096;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: min(1100px, 90%);
+  margin: auto;
+}
+
+/* NAVIGATION */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,.96);
+  border-bottom: 1px solid #e9edf4;
+}
+
+nav {
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 900;
+  color: var(--dark);
+}
+
+.logo span {
+  color: var(--blue);
+}
+
+.nav-links {
+  display: flex;
+  gap: 27px;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-links a:hover {
+  color: var(--blue);
+}
+
+.nav-contact {
+  background: var(--blue);
+  color: white !important;
+  padding: 11px 19px;
+  border-radius: 7px;
+}
+
+.menu-btn {
+  display: none;
+  border: none;
+  background: none;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  background:
+    radial-gradient(circle at 85% 15%, #294879, transparent 35%),
+    linear-gradient(120deg, #0b1428, #142b4e);
+  color: white;
+  padding: 125px 0;
+}
+
+.hero-content {
+  max-width: 800px;
+}
+
+.hero-tag {
+  display: inline-block;
+  color: #a9caff;
+  background: rgba(255,255,255,.08);
+  border: 1px solid #52678b;
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(46px, 8vw, 78px);
+  line-height: 1.1;
+  letter-spacing: -3px;
+  margin-bottom: 22px;
+}
+
+.hero h1 span {
+  color: #60a5fa;
+}
+
+.hero p {
+  max-width: 650px;
+  color: #c8d5e8;
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 24px;
+  border-radius: 7px;
+  font-weight: bold;
+  font-size: 14px;
+  transition: .3s;
+}
+
+.primary {
+  background: var(--blue);
+  color: white;
+}
+
+.primary:hover {
+  background: #1d4ed8;
+  transform: translateY(-3px);
+}
+
+.outline {
+  border: 1px solid #8191aa;
+  color: white;
+  margin-left: 10px;
+}
+
+.outline:hover {
+  background: white;
+  color: var(--dark);
+}
+
+/* SECTIONS */
+
+section {
+  padding: 85px 0;
+  scroll-margin-top: 75px;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.heading small {
+  color: var(--blue);
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.heading h2 {
+  color: var(--dark);
+  font-size: 36px;
+  margin-top: 8px;
+}
+
+.heading p {
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+/* ABOUT */
+
+.about {
+  text-align: center;
+}
+
+.about-content {
+  max-width: 800px;
+  margin: auto;
+}
+
+.about-content p {
+  color: var(--muted);
+  font-size: 16px;
+  margin-bottom: 18px;
+}
+
+/* SKILLS */
+
+.skills {
+  background: var(--light);
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.skill-card {
+  background: white;
+  border: 1px solid #e6ebf3;
+  border-radius: 12px;
+  padding: 27px;
+  transition: .3s;
+}
+
+.skill-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--blue);
+}
+
+.skill-card .icon {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.skill-card h3 {
+  color: var(--dark);
+  margin-bottom: 7px;
+}
+
+.skill-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* EDUCATION */
+
+.education-card {
+  max-width: 760px;
+  margin: auto;
+  padding: 30px;
+  border: 1px solid #e4eaf2;
+  border-left: 5px solid var(--blue);
+  border-radius: 10px;
+}
+
+.education-card h3 {
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+
+.education-card p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.label {
+  display: inline-block;
+  margin-top: 15px;
+  background: #eff6ff;
+  color: var(--blue);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* LEARNING */
+
+.learning {
+  background: var(--light);
+}
+
+.learning-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.learning-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #e6ebf3;
+}
+
+.learning-card h3 {
+  margin-bottom: 8px;
+  color: var(--dark);
+}
+
+.learning-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* CONTACT */
+
+.contact {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+}
+
+.contact .heading h2 {
+  color: white;
+}
+
+.contact .heading p {
+  color: #c1cde0;
+}
+
+.contact-details {
+  margin: 25px 0;
+  color: #d2dced;
+}
+
+.contact-details p {
+  margin: 10px;
+}
+
+.contact .outline {
+  display: inline-block;
+}
+
+.contact .primary {
+  margin-right: 10px;
+}
+
+/* FOOTER */
+
+footer {
+  background: #07101e;
+  color: #aab8ca;
+  text-align: center;
+  padding: 25px;
+  font-size: 13px;
+}
+
+footer strong {
+  color: white;
+}
+
+/* ANIMATION */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: .7s;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width: 768px) {
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 25px 5%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .hero {
+    padding: 90px 0;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  .skill-grid,
+  .learning-grid {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 65px 0;
+  }
+
+  .heading h2 {
+    font-size: 30px;
+  }
+
+  .outline {
+    margin-left: 0;
+    margin-top: 10px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto;
+    transition: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- NAVIGATION -->
-  <header>
-    <nav class="container">
-      <a href="#home" class="logo">MAYNARD<span>.</span></a>
+<header>
+  <nav class="container">
+    <a href="#home" class="logo">MAYNARD<span>.</span></a>
 
-      <button class="menu-toggle" id="menuToggle"
-        aria-label="Toggle navigation" aria-expanded="false">
-        ☰
-      </button>
+    <button class="menu-btn" id="menuBtn"
+      aria-label="Open navigation" aria-expanded="false">☰</button>
 
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#contact" class="nav-button">Contact Me</a></li>
-      </ul>
-    </nav>
-  </header>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#learning">Development</a></li>
+      <li><a href="#contact" class="nav-contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
 
-  <!-- HERO -->
-  <main>
-    <section class="hero" id="home">
-      <div class="container">
-        <div class="hero-content">
-          <span class="tag">WEB DEVELOPER</span>
+<main>
 
-          <h1>
-            Building Digital
-            Experiences That
-            <span>Matter.</span>
-          </h1>
+  <!-- HOME -->
 
-          <p>
-            Hello, I'm MAYNARD. I create modern websites,
-            digital experiences and technology solutions
-            designed to make a difference.
-          </p>
-
-          <div class="actions">
-            <a href="#projects" class="btn btn-primary">
-              Explore My Work →
-            </a>
-
-            <a href="#contact" class="btn btn-outline">
-              Get In Touch
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="about" id="about">
-      <div class="container">
-        <div class="section-heading">
-          <small>Who I Am</small>
-          <h2>About Me</h2>
-        </div>
-
-        <div class="about-content">
-          <p>
-            I'm MAYNARD, a web developer passionate about
-            building useful digital products and modern
-            web experiences.
-          </p>
-
-          <p>
-            My interests include website development,
-            software solutions, artificial intelligence
-            and digital innovation.
-          </p>
-
-          <p>
-            I believe technology should be accessible,
-            practical and capable of solving real-world
-            problems.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section class="skills" id="skills">
-      <div class="container">
-        <div class="section-heading">
-          <small>My Expertise</small>
-          <h2>Technical Skills</h2>
-          <p>Technologies and areas I work with.</p>
-        </div>
-
-        <div class="skill-grid">
-          <div class="skill-card">
-            <div class="skill-icon">🌐</div>
-            <h3>HTML & CSS</h3>
-            <p>Building structured, modern and responsive websites.</p>
-          </div>
-
-          <div class="skill-card">
-            <div class="skill-icon">⚡</div>
-            <h3>JavaScript</h3>
-            <p>Creating interactive website experiences.</p>
-          </div>
-
-          <div class="skill-card">
-            <div class="skill-icon">📱</div>
-            <h3>Responsive Design</h3>
-            <p>Designing websites for mobile and desktop devices.</p>
-          </div>
-
-          <div class="skill-card">
-            <div class="skill-icon">🔗</div>
-            <h3>API Integration</h3>
-            <p>Connecting web applications to external services.</p>
-          </div>
-
-          <div class="skill-card">
-            <div class="skill-icon">💻</div>
-            <h3>Web Applications</h3>
-            <p>Developing practical browser-based applications.</p>
-          </div>
-
-          <div class="skill-card">
-            <div class="skill-icon">🚀</div>
-            <h3>GitHub & Deployment</h3>
-            <p>Managing code and publishing web projects.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section class="projects" id="projects">
-      <div class="container">
-        <div class="section-heading">
-          <small>My Portfolio</small>
-          <h2>Featured Projects</h2>
-          <p>A selection of digital projects I've worked on.</p>
-        </div>
-
-        <div class="project-grid">
-
-          <article class="project-card">
-            <div class="project-visual visual-one">
-              MAYNARD AI
-            </div>
-            <div class="project-info">
-              <h3>MAYNARD AI</h3>
-              <p>
-                An AI-powered assistant designed to provide
-                intelligent digital assistance.
-              </p>
-              <a class="project-link"
-                href="https://maynard-ai-favor.vercel.app"
-                target="_blank" rel="noopener">
-                View Project →
-              </a>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-visual visual-two">
-              MAYNARD DATA
-            </div>
-            <div class="project-info">
-              <h3>MAYNARD DATA</h3>
-              <p>
-                A digital platform for data bundles and
-                online connectivity services.
-              </p>
-              <a class="project-link"
-                href="https://takyib946.github.io/maynard-data-site/"
-                target="_blank" rel="noopener">
-                View Project →
-              </a>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-visual visual-three">
-              BACKGROUND REMOVER
-            </div>
-            <div class="project-info">
-              <h3>MAYNARD Background Remover</h3>
-              <p>
-                A web-based image editing project focused
-                on removing image backgrounds.
-              </p>
-              <a class="project-link"
-                href="https://takyib946.github.io/maynard-background-remover/"
-                target="_blank" rel="noopener">
-                View Project →
-              </a>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- SERVICES -->
-    <section class="services" id="services">
-      <div class="container">
-        <div class="section-heading">
-          <small>What I Offer</small>
-          <h2>My Services</h2>
-          <p>Digital solutions for individuals and businesses.</p>
-        </div>
-
-        <div class="service-grid">
-          <div class="service-card">
-            <h3>Website Development</h3>
-            <p>
-              Modern websites for businesses, brands
-              and personal portfolios.
-            </p>
-          </div>
-
-          <div class="service-card">
-            <h3>Web Applications</h3>
-            <p>
-              Interactive web-based solutions designed
-              around practical needs.
-            </p>
-          </div>
-
-          <div class="service-card">
-            <h3>Website Maintenance</h3>
-            <p>
-              Website improvements, updates and
-              troubleshooting.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="contact" id="contact">
-      <div class="container">
-        <div class="section-heading">
-          <small>Let's Connect</small>
-          <h2>Have a Project in Mind?</h2>
-          <p>
-            I'm interested in connecting with people,
-            businesses and opportunities in technology.
-          </p>
-        </div>
-
-        <div class="contact-details">
-          <p>📧 Email: YOUR_EMAIL@example.com</p>
-          <p>📱 WhatsApp: +233XXXXXXXXX</p>
-        </div>
-
-        <div class="actions" style="justify-content:center">
-          <a href="mailto:YOUR_EMAIL@example.com"
-            class="btn btn-primary">
-            Send Me an Email
-          </a>
-
-          <a href="https://github.com/takyib946"
-            target="_blank" rel="noopener"
-            class="btn btn-outline">
-            GitHub Profile
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- FOOTER -->
-  <footer>
+  <section class="hero" id="home">
     <div class="container">
-      <p>
-        © <span id="year"></span>
-        <strong>MAYNARD</strong>. All Rights Reserved.
-      </p>
-      <p>Designed with purpose. Built for the future.</p>
+      <div class="hero-content">
+
+        <span class="hero-tag">
+          WEB DEVELOPER | TECHNOLOGY ENTHUSIAST
+        </span>
+
+        <h1>
+          Hello, I'm<br>
+          MAYNARD<span>.</span>
+        </h1>
+
+        <p>
+          A Web Developer passionate about creating
+          modern, responsive and user-friendly digital
+          experiences through technology and creativity.
+        </p>
+
+        <a href="#about" class="btn primary">Discover More →</a>
+
+        <a href="#contact" class="btn outline">Get In Touch</a>
+
+      </div>
     </div>
-  </footer>
+  </section>
 
-  <script>
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
+  <!-- ABOUT -->
 
-    menuToggle.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("active");
-      menuToggle.setAttribute("aria-expanded", isOpen);
-      menuToggle.textContent = isOpen ? "✕" : "☰";
+  <section class="about" id="about">
+    <div class="container">
+
+      <div class="heading">
+        <small>Introduction</small>
+        <h2>About Me</h2>
+        <p>Get to know me and my interest in technology.</p>
+      </div>
+
+      <div class="about-content reveal">
+        <p>
+          My name is MAYNARD. I am a web developer
+          interested in creating useful and meaningful
+          digital experiences.
+        </p>
+
+        <p>
+          I enjoy learning web technologies, developing
+          websites, exploring programming concepts and
+          understanding how technology can solve
+          everyday problems.
+        </p>
+
+        <p>
+          My goal is to continue improving my technical
+          knowledge, developing practical skills and
+          growing professionally in the technology industry.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+
+  <section class="skills" id="skills">
+    <div class="container">
+
+      <div class="heading">
+        <small>Technical Knowledge</small>
+        <h2>My Skills</h2>
+        <p>Technologies and areas of interest.</p>
+      </div>
+
+      <div class="skill-grid">
+
+        <div class="skill-card reveal">
+          <div class="icon">🌐</div>
+          <h3>HTML5</h3>
+          <p>Creating structured web pages and content.</p>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="icon">🎨</div>
+          <h3>CSS3</h3>
+          <p>Designing layouts and responsive interfaces.</p>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="icon">⚡</div>
+          <h3>JavaScript</h3>
+          <p>Building interactive website functionality.</p>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="icon">📱</div>
+          <h3>Responsive Design</h3>
+          <p>Creating interfaces for mobile and desktop.</p>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="icon">🔗</div>
+          <h3>API Integration</h3>
+          <p>Connecting applications with external services.</p>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="icon">🚀</div>
+          <h3>GitHub</h3>
+          <p>Managing code and publishing web projects.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+
+  <section id="education">
+    <div class="container">
+
+      <div class="heading">
+        <small>Academic Background</small>
+        <h2>Education & Training</h2>
+        <p>My learning and professional development.</p>
+      </div>
+
+      <div class="education-card reveal">
+
+        <h3>GDGoC UEW Web Development Bootcamp</h3>
+
+        <p>
+          Participating in the Web Development Bootcamp
+          organized by Google Developer Groups on Campus
+          at the University of Education, Winneba.
+        </p>
+
+        <p>
+          The bootcamp provides an opportunity to develop
+          practical web development knowledge and build
+          a professional portfolio website.
+        </p>
+
+        <span class="label">Bootcamp Participant</span>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DEVELOPMENT -->
+
+  <section class="learning" id="learning">
+    <div class="container">
+
+      <div class="heading">
+        <small>Professional Growth</small>
+        <h2>Areas of Development</h2>
+        <p>My interests and areas of continuous learning.</p>
+      </div>
+
+      <div class="learning-grid">
+
+        <div class="learning-card reveal">
+          <h3>Web Development</h3>
+          <p>
+            Improving my knowledge of website structure,
+            design, responsiveness and functionality.
+          </p>
+        </div>
+
+        <div class="learning-card reveal">
+          <h3>Programming</h3>
+          <p>
+            Developing problem-solving skills and learning
+            programming concepts.
+          </p>
+        </div>
+
+        <div class="learning-card reveal">
+          <h3>Digital Innovation</h3>
+          <p>
+            Exploring technology and practical solutions
+            that can improve digital experiences.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+
+  <section class="contact" id="contact">
+    <div class="container">
+
+      <div class="heading">
+        <small>Contact</small>
+        <h2>Let's Connect</h2>
+        <p>
+          I welcome professional connections,
+          learning opportunities and collaborations.
+        </p>
+      </div>
+
+      <div class="contact-details">
+        <p><strong>Name:</strong> MAYNARD</p>
+        <p><strong>Profession:</strong> Web Developer</p>
+        <p><strong>GitHub:</strong> takyib946</p>
+      </div>
+
+      <a href="https://github.com/takyib946"
+         target="_blank" rel="noopener noreferrer"
+         class="btn primary">
+        Visit My GitHub
+      </a>
+
+      <a href="mailto:YOUR_EMAIL@example.com"
+         class="btn outline">
+        Email Me
+      </a>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>
+    © <span id="year"></span>
+    <strong>MAYNARD</strong>. All Rights Reserved.
+  </p>
+  <p>Professional Web Developer Portfolio.</p>
+</footer>
+
+<script>
+  // Mobile navigation
+
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+
+  menuBtn.addEventListener("click", () => {
+    const open = navLinks.classList.toggle("active");
+
+    menuBtn.textContent = open ? "✕" : "☰";
+    menuBtn.setAttribute("aria-expanded", open);
+  });
+
+  document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("active");
+      menuBtn.textContent = "☰";
+      menuBtn.setAttribute("aria-expanded", "false");
     });
+  });
 
-    document.querySelectorAll(".nav-links a").forEach(link => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("active");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.textContent = "☰";
-      });
+  // Current year
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+  // Scroll animations
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
     });
+  }, { threshold: 0.12 });
 
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-  </script>
+  document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+  });
+</script>
 
 </body>
 </html>
